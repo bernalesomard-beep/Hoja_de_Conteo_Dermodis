@@ -409,6 +409,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <section class="lg:col-span-12 flex flex-col gap-3 p-5" style="background:#fff;border-radius:14px">
       <h2 class="font-headline text-headline-md">Detalle de la selección</h2>
       <div id="kpis"></div>
+      <div id="filtros-detalle" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <input id="fd-codigo" type="search" placeholder="Código" aria-label="Filtrar por código" class="min-w-0">
+        <input id="fd-ubicacion" type="search" placeholder="Ubicación" aria-label="Filtrar por ubicación" class="min-w-0">
+        <input id="fd-ean" type="search" placeholder="EAN" aria-label="Filtrar por EAN" class="min-w-0">
+        <input id="fd-lote" type="search" placeholder="Lote" aria-label="Filtrar por lote" class="min-w-0">
+        <select id="fd-estado" aria-label="Filtrar por estado" class="min-w-0">
+          <option value="">Todos los estados</option><option>Conforme</option><option>Faltante</option><option>Sobrante</option><option>Pendiente</option>
+        </select>
+      </div>
       <div class="overflow-auto" style="max-height:420px"><table id="detalle"></table></div>
       <p id="nota-detalle" class="text-body-sm">Cargue un archivo o conecte su Sheet para ver el detalle.</p>
     </section>
@@ -427,6 +436,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     const decir = t => $('estado').textContent = t;
 
     // Procesa un libro, venga de un archivo o de Google Sheets
+    const cantidades = new WeakMap();
     function procesar(wb) {
       const m = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false, defval: '' });
       const norm = v => String(v).trim().toUpperCase();
@@ -437,8 +447,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const idx = COLS.map(c => cab.indexOf(c.toUpperCase()));
       const faltan = COLS.filter((c, i) => idx[i] < 0);
       if (faltan.length) throw Error('Faltan columnas: ' + faltan.join(', '));
-      filas = m.slice(h + 1).map(r => idx.map(i => { const v = String(r[i] ?? '').trim(); return v === '#N/A' ? '' : v; }))
-        .filter(r => r[0]);
+      const iStock = cab.indexOf('STOCK'), iTotal = cab.indexOf('TOTAL');
+      filas = m.slice(h + 1).map(r => {
+        const f = idx.map(i => { const v = String(r[i] ?? '').trim(); return v === '#N/A' ? '' : v; });
+        cantidades.set(f, { stock: String(r[iStock] ?? '').trim(), total: String(r[iTotal] ?? '').trim() });
+        return f;
+      }).filter(r => r[0]);
       $('ayuda-columnas').hidden = true;
       $('panel').hidden = false; llenarZonas(); agrupar();
     }
@@ -636,6 +650,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }));
       resumen();
     }
+    // Columnas que se llenan a mano; quedan guardadas en este navegador
+    const FIRMAS = ['Validado por', 'Digitado por'];
+    let firmas = {};
+    try { firmas = JSON.parse(localStorage.getItem('firmasConteo')) || {}; } catch (e) {}
+    // Diferencia = saldo contado - stock. Sin alguno de los dos números queda Pendiente
+    const numero = v => String(v).trim() === '' ? NaN : Number(String(v).trim().replace(/,(?=\d{3}(\D|$))/g, '').replace(',', '.'));
+    function comparar(f) {
+      const c = cantidades.get(f) || { stock: '', total: '' };
+      const saldo = firmas[f.join('|')]?.Saldo ?? c.total;
+      const dif = Math.round((numero(saldo) - numero(c.stock)) * 1000) / 1000;
+      const estado = Number.isNaN(dif) ? 'Pendiente' : dif === 0 ? 'Conforme' : dif < 0 ? 'Faltante' : 'Sobrante';
+      return { stock: c.stock, saldo, dif: Number.isNaN(dif) ? '' : (dif > 0 ? '+' : '') + dif, estado };
+    }
+    const COLOR = { Conforme: '#15803d', Faltante: '#b91c1c', Sobrante: '#b45309', Pendiente: '#5F7F93' };
     function detalle() {
       const sel = visibles().filter(g => marcados.has(g)), rows = sel.flatMap(g => grupos.get(g));
       const unicos = i => new Set(rows.map(f => f[i])).size;
@@ -645,10 +673,55 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return d;
       }));
       const fila = (v, tag) => { const tr = document.createElement('tr'); tr.append(...v.map(x => Object.assign(document.createElement(tag), { textContent: x }))); return tr; };
-      $('detalle').replaceChildren(fila(COLS, 'th'), ...rows.slice(0, 300).map(f => fila(f, 'td')));
-      $('nota-detalle').textContent = rows.length > 300 ? `Se muestran las primeras 300 de ${rows.length} filas. Los PDF incluyen todas.` : '';
+      // Filtros del detalle: solo cambian lo que se ve, no los PDF
+      const q = id => $('fd-' + id).value.trim().toUpperCase();
+      const [fc, fu, fe, fl] = ['codigo', 'ubicacion', 'ean', 'lote'].map(q);
+      const fs = $('fd-estado').value;
+      const vistas = rows.filter(f => {
+        if (fs && comparar(f).estado !== fs) return false;
+        const item = f[0].toUpperCase();
+        return item.includes(fc) && f[4].toUpperCase().includes(fu) && f[2].toUpperCase().includes(fl)
+          && (!fe || String(maestra.get(item)?.ean || '').toUpperCase().includes(fe));
+      });
+      $('detalle').replaceChildren(fila([...COLS, 'Stock', 'Saldo', 'Diferencia', 'Estado', ...FIRMAS], 'th'), ...vistas.slice(0, 300).map(f => {
+        const tr = fila(f, 'td'), clave = f.join('|');
+        const celda = t => { const td = document.createElement('td'); td.textContent = t; tr.append(td); return td; };
+        const guardar = (campo, valor) => {
+          (firmas[clave] ||= {})[campo] = valor;
+          try { localStorage.setItem('firmasConteo', JSON.stringify(firmas)); }
+          catch (e) { $('nota-detalle').textContent = 'No se pudo guardar en este navegador.'; }
+        };
+        const c = comparar(f);
+        celda(c.stock);
+        const saldo = Object.assign(document.createElement('input'), { type: 'number', step: 'any', min: 0, value: c.saldo });
+        saldo.setAttribute('aria-label', `Saldo ${f[0]} ${f[4]}`);
+        saldo.style.cssText = 'width:90px;padding:2px 6px;font-size:12.5px';
+        celda('').append(saldo);
+        const tdDif = celda(''), tdEstado = celda('');
+        const pintarEstado = () => {
+          const r = comparar(f);
+          tdDif.textContent = r.dif; tdEstado.textContent = r.estado;
+          tdEstado.style.cssText = `color:${COLOR[r.estado]};font-weight:700`;
+        };
+        saldo.oninput = () => { guardar('Saldo', saldo.value); pintarEstado(); };
+        pintarEstado();
+        for (const campo of FIRMAS) {
+          const input = Object.assign(document.createElement('input'), { type: 'text', value: firmas[clave]?.[campo] || '' });
+          input.setAttribute('aria-label', `${campo} ${f[0]} ${f[4]}`);
+          input.style.cssText = 'width:130px;padding:2px 6px;font-size:12.5px';
+          input.oninput = () => guardar(campo, input.value);
+          const td = document.createElement('td'); td.append(input); tr.append(td);
+        }
+        return tr;
+      }));
+      const filtrando = fc || fu || fe || fl || fs;
+      $('nota-detalle').textContent = fe && !maestra.size ? 'Para filtrar por EAN, primero conecte su Sheet.'
+        : (filtrando ? `${vistas.length} de ${rows.length} filas coinciden. ` : '')
+          + (vistas.length > 300 ? `Se muestran las primeras 300. Los PDF incluyen todas.` : '');
       $('cuenta').textContent = `${sel.length} grupos · ${rows.length} filas`;
     }
+    for (const id of ['codigo', 'ubicacion', 'ean', 'lote']) $('fd-' + id).oninput = detalle;
+    $('fd-estado').onchange = detalle;
     function resumen() {
       detalle();
       decir(`Se generarán ${visibles().filter(g => marcados.has(g)).length} grupos (los marcados que se ven en la lista).`);
