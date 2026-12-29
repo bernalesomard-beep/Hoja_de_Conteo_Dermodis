@@ -10,14 +10,14 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
-        'light-primary': '#022448',
+        'light-primary': '#1D4052',
         'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#1E3A5F',
+        'light-primary-container': '#030F18',
         'light-on-primary-container': '#FFFFFF',
         'light-secondary': '#555F70',
         'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#D6E0F4',
-        'light-on-secondary-container': '#1A1C1E',
+        'light-secondary-container': '#CFE0EA',
+        'light-on-secondary-container': '#030F18',
         'light-tertiary': '#341F00',
         'light-on-tertiary': '#FFFFFF',
         'light-tertiary-container': '#503300',
@@ -26,21 +26,21 @@ globalThis.tailwind.config = {
         'light-on-error': '#FFFFFF',
         'light-error-container': '#FFDAD6',
         'light-on-error-container': '#93000A',
-        'light-background': '#FAF9FC',
-        'light-on-background': '#1A1C1E',
-        'light-surface': '#FAF9FC',
+        'light-background': '#EEF3F4',
+        'light-on-background': '#030F18',
+        'light-surface': '#EEF3F4',
         'light-surface-dim': '#DAD9DD',
         'light-surface-bright': '#FFFFFF',
         'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#F4F3F7',
-        'light-surface-container': '#EEEDF1',
+        'light-surface-container-low': '#F4F7F8',
+        'light-surface-container': '#E6EEF0',
         'light-surface-container-high': '#E9E7EB',
         'light-surface-container-highest': '#E3E2E6',
-        'light-on-surface': '#1A1C1E',
+        'light-on-surface': '#030F18',
         'light-surface-variant': '#E0E2EB',
-        'light-on-surface-variant': '#43474E',
-        'light-outline': '#74777F',
-        'light-outline-variant': '#C4C6CF',
+        'light-on-surface-variant': '#35596E',
+        'light-outline': '#5F7F93',
+        'light-outline-variant': '#BCCBD1',
         'light-inverse-surface': '#2F3033',
         'light-inverse-on-surface': '#F1F0F4',
         'light-inverse-primary': '#ADC8F5',
@@ -48,7 +48,7 @@ globalThis.tailwind.config = {
         'light-scrim': '#000000',
         'dark-primary': '#ADC8F5',
         'dark-on-primary': '#133155',
-        'dark-primary-container': '#1E3A5F',
+        'dark-primary-container': '#030F18',
         'dark-on-primary-container': '#D5E3FF',
         'dark-secondary': '#BDC7DA',
         'dark-on-secondary': '#273140',
@@ -68,15 +68,15 @@ globalThis.tailwind.config = {
         'dark-surface-dim': '#121316',
         'dark-surface-bright': '#38393C',
         'dark-surface-container-lowest': '#0D0E11',
-        'dark-surface-container-low': '#1A1C1E',
+        'dark-surface-container-low': '#030F18',
         'dark-surface-container': '#1E2022',
         'dark-surface-container-high': '#292A2D',
         'dark-surface-container-highest': '#343538',
         'dark-on-surface': '#E3E2E6',
-        'dark-surface-variant': '#43474E',
-        'dark-on-surface-variant': '#C4C6CF',
+        'dark-surface-variant': '#35596E',
+        'dark-on-surface-variant': '#BCCBD1',
         'dark-outline': '#8E9199',
-        'dark-outline-variant': '#43474E',
+        'dark-outline-variant': '#35596E',
         'dark-inverse-surface': '#E3E2E6',
         'dark-inverse-on-surface': '#2F3033',
         'dark-inverse-primary': '#455F87',
@@ -159,26 +159,39 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     [hidden] { display: none !important; }
       dialog input { border: 1px solid #888; border-radius: 4px; padding: 6px; }
     dialog::backdrop { background: #0008; }
-      body { padding-bottom:100px; }
+      
     button:disabled { opacity:.45; cursor:not-allowed; }
     main article > header { display:none !important; }
     main { align-content:start; }
-    #pestanas { display:flex; gap:4px; border-bottom:2px solid #C4C6CF; }
+    #pestanas { display:flex; gap:4px; border-bottom:2px solid #BCCBD1; }
     #pestanas button { padding:10px 22px; font-weight:600; border-bottom:4px solid transparent; margin-bottom:-2px; }
-    #pestanas button[aria-selected="true"] { border-color:#022448; color:#022448; }
+    #pestanas button[aria-selected="true"] { border-color:#1D4052; color:#1D4052; }
     #kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px; }
-    #kpis div { border:1px solid #C4C6CF; border-radius:8px; padding:10px 14px; }
-    #kpis b { display:block; font-size:22px; color:#022448; }
+    #kpis div { border:1px solid #BCCBD1; border-radius:8px; padding:10px 14px; }
+    #kpis b { display:block; font-size:22px; color:#1D4052; }
     #detalle, #tabla { border-collapse:collapse; width:100%; font-size:12.5px; }
-    #detalle th, #tabla tr:first-child td { position:sticky; top:0; background:#b4c6e7; font-weight:700; text-align:left; }
-    #detalle th, #detalle td, #tabla td { border:1px solid #d5dbe7; padding:5px 8px; white-space:nowrap; }
-    #barra { position:fixed; bottom:0; left:0; right:0; z-index:20; background:#fff; border-top:1px solid #C4C6CF;
+    #detalle th, #tabla tr:first-child td { position:sticky; top:0; background:#CFE0EA; font-weight:700; text-align:left; }
+    #detalle th, #detalle td, #tabla td { border:1px solid #D2DEE0; padding:5px 8px; white-space:nowrap; }
+    #barra { position:fixed; bottom:0; left:0; right:0; z-index:20; background:#fff; border-top:1px solid #BCCBD1;
       display:flex; flex-wrap:wrap; gap:10px; justify-content:center; align-items:center; padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px)); }
-    #barra button { background:#022448; color:#fff; border:0; border-radius:8px; padding:10px 18px; font-weight:500; }
-    #aviso-sheet { position:fixed; top:12px; right:12px; z-index:30; max-width:min(90vw,360px); background:#022448; color:#fff;
+    #barra button { background:#1D4052; color:#fff; border:0; border-radius:8px; padding:10px 18px; font-weight:500; }
+    #aviso-sheet { position:fixed; top:12px; right:12px; z-index:30; max-width:min(90vw,360px); background:#1D4052; color:#fff;
       border-radius:8px; padding:10px 16px; box-shadow:0 4px 14px #0004; cursor:pointer; }
     #aviso-sheet:empty { display:none; }
   </style>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="osawms-theme">
+  body, body *:not(.material-symbols-outlined):not(.font-mono){font-family:'Archivo',system-ui,sans-serif}
+  body h1,body h2,body h3{font-family:'Anton',Impact,'Archivo',sans-serif!important;font-weight:400!important;text-transform:uppercase;letter-spacing:0!important}
+  #pestanas{gap:8px;border:0}
+  #pestanas button{border:1px solid #BCCBD1;border-radius:999px;margin:0;color:#35596E;background:#fff}
+  #pestanas button[aria-selected="true"]{background:#1D4052;border-color:#1D4052;color:#fff}
+  main article,#kpis div{border-radius:18px}
+  main button,#barra button{border-radius:999px}
+  #detalle th,#tabla tr:first-child td{background:#1D4052;color:#fff}
+  #barra button,#aviso-sheet{background:#1D4052}
+  html.en-osawms #pestanas{display:none}
+</style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -385,7 +398,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <dialog id="ventana" class="rounded-lg p-5 w-full max-w-3xl">
       <form id="form" class="flex flex-col gap-3">
         <h3 class="text-headline-md">Agregar registro</h3>
-        <div class="grid grid-cols-2 gap-2"><input id="f-tarjeta" placeholder="N° de tarjeta" required><input id="f-codigo" placeholder="Código" required><input id="f-ean" placeholder="EAN 13"><input id="f-desc" placeholder="Descripción" required></div>
+        <div class="grid grid-cols-2 gap-2"><input id="f-tarjeta" placeholder="N° de tarjeta" required><input id="f-codigo" placeholder="Código (ej. 000276)" autocomplete="off" required><input id="f-ean" placeholder="EAN 13"><input id="f-desc" placeholder="Descripción" required></div>
+        <div id="opciones" role="listbox" hidden class="border rounded max-h-48 overflow-auto"></div>
         <div id="lotes" class="flex flex-col gap-2"></div>
         <button type="button" id="mas" class="rounded border border-light-outline-variant px-3 py-2 text-label-lg">+ Agregar otro lote</button>
         <p id="aviso-form" role="status"></p>
@@ -399,7 +413,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <p id="nota-detalle" class="text-body-sm">Cargue un archivo o conecte su Sheet para ver el detalle.</p>
     </section>
     </main>
-    <nav id="barra" aria-label="Generar formatos"><span id="cuenta">Sin datos cargados</span></nav>
+    
   </div>
 
   <script>
@@ -513,17 +527,49 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       q.onclick = () => { if ($('lotes').children.length > 1) d.remove(); };
       d.append(q); $('lotes').append(d);
     }
-    function limpiarForm() { for (const i of ['codigo', 'ean', 'desc']) $('f-' + i).value = ''; $('lotes').replaceChildren(); masLote(); }
+    function limpiarForm() { sugeridos = []; $('opciones').hidden = true; for (const i of ['codigo', 'ean', 'desc']) $('f-' + i).value = ''; $('lotes').replaceChildren(); masLote(); }
     $('abrir').onclick = () => { limpiarForm(); $('aviso-form').textContent = maestra.size ? '' : 'Conecte primero para autocompletar.'; $('ventana').showModal(); };
     $('cerrar').onclick = () => $('ventana').close();
     $('mas').onclick = masLote;
+    let sugeridos = [], activo = 0;
+    function elegir(d) {
+      $('f-codigo').value = d.codigo; $('f-desc').value = d.desc; $('f-ean').value = d.ean;
+      sugeridos = []; $('opciones').hidden = true; $('aviso-form').textContent = '';
+    }
+    function pintarOpciones() {
+      $('opciones').replaceChildren(...sugeridos.map((d, i) => {
+        const b = Object.assign(document.createElement('button'), { type: 'button', textContent: `${d.codigo} — ${d.desc}` });
+        b.setAttribute('role', 'option');
+        b.className = 'block w-full text-left px-3 py-2 border-b' + (i === activo ? ' bg-light-secondary-container' : '');
+        b.onclick = () => elegir(d);
+        return b;
+      }));
+      $('opciones').hidden = !sugeridos.length;
+      $('opciones').children[activo]?.scrollIntoView({ block: 'nearest' });
+    }
     $('f-codigo').oninput = () => {
-      const d = maestra.get($('f-codigo').value.trim().toUpperCase());
-      $('f-desc').value = d ? d.desc : ''; $('f-ean').value = d ? d.ean : '';
-      $('aviso-form').textContent = d ? '' : 'Código no encontrado en MAESTRA; puede escribir los datos.';
+      const q = $('f-codigo').value.trim().toUpperCase(), exacto = maestra.get(q);
+      $('f-desc').value = exacto?.desc || ''; $('f-ean').value = exacto?.ean || '';
+      // Primero los códigos que terminan en lo digitado
+      const nota = d => d.codigo.toUpperCase().endsWith(q) ? 0 : 1;
+      sugeridos = q.length < 3 ? [] : [...new Set(maestra.values())]
+        .filter(d => d.codigo.toUpperCase().includes(q) || d.desc.toUpperCase().includes(q))
+        .sort((a, b) => nota(a) - nota(b)).slice(0, 30);
+      activo = 0; pintarOpciones();
+      $('aviso-form').textContent = !q || exacto ? '' : sugeridos.length ? 'Elija una opción de la lista.' : q.length < 3 ? 'Siga digitando…' : 'Código no encontrado en MAESTRA; puede escribir los datos.';
+    };
+    $('f-codigo').onkeydown = e => {
+      if ($('opciones').hidden) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        activo = (activo + (e.key === 'ArrowDown' ? 1 : -1) + sugeridos.length) % sugeridos.length;
+        pintarOpciones();
+      } else if (e.key === 'Enter') { e.preventDefault(); elegir(sugeridos[activo]); }
     };
     $('form').onsubmit = async e => {
       e.preventDefault();
+      if (sugeridos.length && !maestra.has($('f-codigo').value.trim().toUpperCase()))
+        return $('aviso-form').textContent = 'Elija una opción de la lista antes de guardar.';
       const c = $('f-codigo').value.trim().toUpperCase(), codigo = maestra.get(c)?.codigo || c;
       const filas = [...$('lotes').children].map(d => {
         const [lote, expira, ubi, cant] = [...d.querySelectorAll('input')].map(i => i.value.trim());
@@ -707,10 +753,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     function mostrar(manual) {
       for (const x of secciones) x.hidden = Boolean(x.querySelector('#numero, #tabla')) !== manual;
       [...pestanas.children].forEach((b, i) => b.setAttribute('aria-selected', Boolean(i) === manual));
-      $('unico').hidden = $('zip').hidden = $('cuenta').hidden = manual;
-      $('abrir').hidden = !manual;
-      $('barra').hidden = false;
-    }
+          }
     ['Hojas de conteo', 'Hoja manual'].forEach((t, i) => {
       const b = Object.assign(document.createElement('button'), { type: 'button', textContent: t });
       b.setAttribute('role', 'tab');
@@ -718,10 +761,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       pestanas.append(b);
     });
     for (const x of secciones) { x.classList.remove('lg:col-span-4', 'lg:col-span-8'); x.classList.add('lg:col-span-12'); }
-    principal.prepend(pestanas, conexion);
+    principal.prepend(pestanas, conexion, $('tabla').closest('section'));
 
     // Botones de generación siempre a la vista
-    $('barra').append($('unico'), $('zip'), $('abrir'));
+    // PDF y ZIP sobre los filtros
+    const acciones = document.createElement('div');
+    acciones.className = 'flex flex-wrap items-center gap-3';
+    const cuenta = Object.assign(document.createElement('span'), { id: 'cuenta', textContent: 'Sin datos cargados' });
+    acciones.append($('unico'), $('zip'), cuenta);
+    $('panel').before(acciones);
     const estadoBotones = () => {
       const sin = $('panel').hidden;
       $('unico').disabled = $('zip').disabled = sin;
@@ -745,4 +793,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
+<script id="osawms-subindice">
+(function(){
+  if (window.parent === window) return;
+  var ITEMS=[{id:'conteo',label:'Hojas de conteo',icon:'fact_check'},{id:'manual',label:'Hoja manual',icon:'edit_note'}];
+  var conectado=false;
+  function tabs(){return document.querySelectorAll('#pestanas [role="tab"]');}
+  function anunciar(){
+    var t=tabs(); if(t.length<2) return;
+    window.parent.postMessage({type:'osawms:sections',active:t[1].getAttribute('aria-selected')==='true'?'manual':'conteo',items:ITEMS},'*');
+  }
+  document.addEventListener('click',function(e){if(conectado && e.target.closest('#pestanas'))setTimeout(anunciar,0);});
+  window.addEventListener('message',function(e){
+    if(e.source!==window.parent || !e.data) return;
+    if(e.data.type==='osawms:hello'){conectado=true;document.documentElement.classList.add('en-osawms');anunciar();}
+    if(e.data.type==='osawms:goto'){var i=['conteo','manual'].indexOf(e.data.id);if(i>=0&&tabs()[i])tabs()[i].click();}
+  });
+})();
+</script>
 </body></html>
