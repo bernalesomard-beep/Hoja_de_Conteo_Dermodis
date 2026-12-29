@@ -1,0 +1,744 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador de hojas de conteo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b97927c4498a8f61===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#022448',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E3A5F',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#555F70',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D6E0F4',
+        'light-on-secondary-container': '#1A1C1E',
+        'light-tertiary': '#341F00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#503300',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF9FC',
+        'light-on-background': '#1A1C1E',
+        'light-surface': '#FAF9FC',
+        'light-surface-dim': '#DAD9DD',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3F7',
+        'light-surface-container': '#EEEDF1',
+        'light-surface-container-high': '#E9E7EB',
+        'light-surface-container-highest': '#E3E2E6',
+        'light-on-surface': '#1A1C1E',
+        'light-surface-variant': '#E0E2EB',
+        'light-on-surface-variant': '#43474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#C4C6CF',
+        'light-inverse-surface': '#2F3033',
+        'light-inverse-on-surface': '#F1F0F4',
+        'light-inverse-primary': '#ADC8F5',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#ADC8F5',
+        'dark-on-primary': '#133155',
+        'dark-primary-container': '#1E3A5F',
+        'dark-on-primary-container': '#D5E3FF',
+        'dark-secondary': '#BDC7DA',
+        'dark-on-secondary': '#273140',
+        'dark-secondary-container': '#40495A',
+        'dark-on-secondary-container': '#D9E3F7',
+        'dark-tertiary': '#EDBF7F',
+        'dark-on-tertiary': '#452B00',
+        'dark-tertiary-container': '#503300',
+        'dark-on-tertiary-container': '#FFDDB2',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121316',
+        'dark-on-background': '#E3E2E6',
+        'dark-surface': '#121316',
+        'dark-surface-dim': '#121316',
+        'dark-surface-bright': '#38393C',
+        'dark-surface-container-lowest': '#0D0E11',
+        'dark-surface-container-low': '#1A1C1E',
+        'dark-surface-container': '#1E2022',
+        'dark-surface-container-high': '#292A2D',
+        'dark-surface-container-highest': '#343538',
+        'dark-on-surface': '#E3E2E6',
+        'dark-surface-variant': '#43474E',
+        'dark-on-surface-variant': '#C4C6CF',
+        'dark-outline': '#8E9199',
+        'dark-outline-variant': '#43474E',
+        'dark-inverse-surface': '#E3E2E6',
+        'dark-inverse-on-surface': '#2F3033',
+        'dark-inverse-primary': '#455F87',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+      dialog input { border: 1px solid #888; border-radius: 4px; padding: 6px; }
+    dialog::backdrop { background: #0008; }
+      body { padding-bottom:100px; }
+    button:disabled { opacity:.45; cursor:not-allowed; }
+    main article > header { display:none; }
+    #pestanas { display:flex; gap:4px; border-bottom:2px solid #C4C6CF; }
+    #pestanas button { padding:10px 22px; font-weight:600; border-bottom:4px solid transparent; margin-bottom:-2px; }
+    #pestanas button[aria-selected="true"] { border-color:#022448; color:#022448; }
+    #kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px; }
+    #kpis div { border:1px solid #C4C6CF; border-radius:8px; padding:10px 14px; }
+    #kpis b { display:block; font-size:22px; color:#022448; }
+    #detalle, #tabla { border-collapse:collapse; width:100%; font-size:12.5px; }
+    #detalle th, #tabla tr:first-child td { position:sticky; top:0; background:#b4c6e7; font-weight:700; text-align:left; }
+    #detalle th, #detalle td, #tabla td { border:1px solid #d5dbe7; padding:5px 8px; white-space:nowrap; }
+    #barra { position:fixed; bottom:0; left:0; right:0; z-index:20; background:#fff; border-top:1px solid #C4C6CF;
+      display:flex; flex-wrap:wrap; gap:10px; justify-content:center; align-items:center; padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px)); }
+    #barra button { background:#022448; color:#fff; border:0; border-radius:8px; padding:10px 18px; font-weight:500; }
+    #aviso-sheet { position:fixed; top:12px; right:12px; z-index:30; max-width:min(90vw,360px); background:#022448; color:#fff;
+      border-radius:8px; padding:10px 16px; box-shadow:0 4px 14px #0004; cursor:pointer; }
+    #aviso-sheet:empty { display:none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Encabezado ejecutivo -->
+    <header class="border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="max-w-6xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+          </div>
+          <div class="flex flex-col">
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Generador de hojas de conteo</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Emisión de formatos PDF para auditoría y conteo físico de inventario
+            </p>
+          </div>
+        </div>
+
+        <div class="inline-flex items-center gap-2 rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-1.5">
+          <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant" aria-hidden="true">description</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Carta · Horizontal</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Módulo principal: Hojas desde Excel -->
+      <section class="lg:col-span-8">
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col gap-6">
+          <header class="flex flex-col gap-1 border-b border-light-outline-variant pb-4">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+              Hojas desde archivo Excel
+            </h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Carga un libro .xls o .xlsx para agrupar por ubicación, línea o artículo y generar los PDF.
+            </p>
+          </header>
+
+          <!-- Selector de archivo -->
+          <div class="flex flex-col gap-3">
+            <label for="archivo" class="group flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-lg border border-dashed border-light-outline-variant bg-light-surface-container-low hover:border-light-primary px-5 py-4 cursor-pointer transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+                    Archivo Excel (.xls o .xlsx)
+                  </span>
+                  <span id="nombre-archivo" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                    Haz clic para seleccionar un archivo desde tu equipo
+                  </span>
+                </div>
+              </div>
+              <span class="inline-flex items-center gap-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-1.5 font-body text-label-sm text-light-on-surface group-hover:border-light-primary transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">
+                Examinar
+              </span>
+              <input type="file" id="archivo" accept=".xls,.xlsx" class="sr-only">
+            </label>
+
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="password" autocomplete="off" id="enlace" aria-label="Enlace de Google Sheets" placeholder="URL de la aplicación web (termina en /exec)" class="flex-1 rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md">
+              <input type="password" id="clave" placeholder="Clave" class="rounded border border-light-outline-variant px-3 py-2 text-label-lg">
+              <button type="button" id="cargar-sheet" class="rounded bg-light-primary text-light-on-primary px-4 py-2 text-label-lg">Cargar / actualizar</button>
+              <button type="button" id="olvidar" class="rounded border border-light-outline-variant px-3 py-2 text-label-lg">Olvidar enlace</button>
+            </div>
+            <p id="aviso-sheet" role="status" class="text-body-sm"></p>
+            <div class="flex flex-wrap gap-2"><button type="button" id="sobrescribir" class="rounded border border-light-outline-variant px-3 py-2 text-label-lg">Excel → Sobrescribir DATA</button><button type="button" id="alimentar" class="rounded border border-light-outline-variant px-3 py-2 text-label-lg">Excel → Agregar a DATA</button></div>
+
+            <!-- Referencia de columnas esperadas (visible antes de cargar) -->
+            <div id="ayuda-columnas" class="flex flex-wrap items-center gap-2 pt-1">
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Columnas requeridas:</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant rounded bg-light-surface-container-low px-2 py-0.5 border border-light-outline-variant" data-design-text-token="mono-sm">Item</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant rounded bg-light-surface-container-low px-2 py-0.5 border border-light-outline-variant" data-design-text-token="mono-sm">DESC</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant rounded bg-light-surface-container-low px-2 py-0.5 border border-light-outline-variant" data-design-text-token="mono-sm">Lote</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant rounded bg-light-surface-container-low px-2 py-0.5 border border-light-outline-variant" data-design-text-token="mono-sm">Expira</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant rounded bg-light-surface-container-low px-2 py-0.5 border border-light-outline-variant" data-design-text-token="mono-sm">Loc</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant rounded bg-light-surface-container-low px-2 py-0.5 border border-light-outline-variant" data-design-text-token="mono-sm">LINEA P.</span>
+            </div>
+          </div>
+
+          <!-- Panel de configuración y grupos (se muestra al cargar el Excel) -->
+          <div id="panel" hidden class="flex flex-col gap-5 pt-4 border-t border-light-outline-variant">
+
+            <!-- Parámetros de agrupación y fecha -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-1.5">
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Separar por</span>
+                <select id="campo" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+                  <option value="Loc" data-design-text-token="body-md">Loc (columna F)</option>
+                  <option value="LINEA P." data-design-text-token="body-md">LINEA P.</option>
+                  <option value="Item" data-design-text-token="body-md">Item</option>
+                </select>
+              </label>
+
+              <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-1.5">
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Zona</span>
+                <select id="zona" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-state-change ease-state-change"></select>
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Fecha</span>
+                <input type="date" id="fecha" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-mono text-mono-sm tabular-nums text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+              </label>
+            </div>
+
+            <!-- Búsqueda y selección rápida -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5 sm:w-72">
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Buscar</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+                  <input id="buscar" type="text" placeholder="Ej. 0916" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-9 pr-3 py-2 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+                </div>
+              </label>
+
+              <div class="flex items-center gap-2">
+                <button id="todos" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+                  <span class="font-body text-label-sm" data-design-text-token="label-sm">Marcar visibles</span>
+                </button>
+
+                <button id="ninguno" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+                  <span class="font-body text-label-sm" data-design-text-token="label-sm">Desmarcar visibles</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Lista de grupos -->
+            <div id="lista" class="max-h-64 overflow-y-auto rounded border border-light-outline-variant bg-light-surface-container-low p-3 grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+
+            <!-- Acciones de exportación -->
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button id="unico" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">picture_as_pdf</span>
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">Descargar un solo PDF</span>
+              </button>
+
+              <button id="zip" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_zip</span>
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">Descargar un PDF por grupo (ZIP)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Estado de operación Excel -->
+          <p id="estado" role="status" class="font-body text-body-sm font-medium text-light-on-surface empty:hidden" data-design-text-token="body-sm"></p>
+        </article>
+      </section>
+
+      <!-- Módulo secundario: Tarjetas manuales -->
+      <aside class="lg:col-span-4">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col gap-5">
+          <header class="flex flex-col gap-1 border-b border-light-outline-variant pb-4">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+              Tarjetas manuales
+            </h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Emisión correlativa de formatos en blanco para registro manual.
+            </p>
+          </header>
+
+          <div class="flex flex-col gap-4">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Siguiente número</span>
+              <input type="number" id="numero" min="1" step="1" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-mono text-mono-sm tabular-nums text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+            </label>
+
+            <div class="grid grid-cols-2 gap-4">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Cantidad de tarjetas</span>
+                <input type="number" id="cantidad" min="1" max="500" value="1" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-mono text-mono-sm tabular-nums text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Filas por tarjeta</span>
+                <input type="number" id="lineas" min="1" max="20" value="20" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-mono text-mono-sm tabular-nums text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+              </label>
+            </div>
+
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              El correlativo se guarda automáticamente en este navegador.
+            </p>
+          </div>
+
+          <footer class="pt-4 border-t border-light-outline-variant flex flex-col gap-3">
+            <button id="manual" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">post_add</span>
+              <span class="font-body text-label-lg" data-design-text-token="label-lg">Generar tarjetas manuales</span>
+            </button>
+
+            <p id="aviso" role="status" class="font-body text-body-sm font-medium text-light-on-surface empty:hidden" data-design-text-token="body-sm"></p>
+          </footer>
+        </article>
+      </aside>
+
+    <section class="lg:col-span-12 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-6 flex flex-col gap-3">
+      <h2 class="font-headline text-headline-md">Registro de hoja manual</h2>
+      <div class="flex flex-wrap gap-2"><button type="button" id="abrir" class="rounded border border-light-outline-variant px-3 py-2 text-label-lg">+ Agregar</button><button type="button" id="ver" class="rounded border border-light-outline-variant px-3 py-2 text-label-lg">Actualizar lista</button><button type="button" id="xls" class="rounded border border-light-outline-variant px-3 py-2 text-label-lg">Descargar .xls</button></div>
+      <p id="aviso-reg" role="status"></p><div class="overflow-auto max-h-80"><table id="tabla" class="text-body-sm w-full"></table></div>
+    </section>
+    <dialog id="ventana" class="rounded-lg p-5 w-full max-w-3xl">
+      <form id="form" class="flex flex-col gap-3">
+        <h3 class="text-headline-md">Agregar registro</h3>
+        <div class="grid grid-cols-2 gap-2"><input id="f-tarjeta" placeholder="N° de tarjeta" required><input id="f-codigo" placeholder="Código" required><input id="f-ean" placeholder="EAN 13"><input id="f-desc" placeholder="Descripción" required></div>
+        <div id="lotes" class="flex flex-col gap-2"></div>
+        <button type="button" id="mas" class="rounded border border-light-outline-variant px-3 py-2 text-label-lg">+ Agregar otro lote</button>
+        <p id="aviso-form" role="status"></p>
+        <div class="flex gap-2 justify-end"><button type="button" id="cerrar" class="rounded border border-light-outline-variant px-3 py-2 text-label-lg">Cerrar</button><button id="guardar" class="rounded bg-light-primary text-light-on-primary px-4 py-2">Guardar</button></div>
+      </form>
+    </dialog>
+    <section class="lg:col-span-12 flex flex-col gap-3 p-5" style="background:#fff;border-radius:14px">
+      <h2 class="font-headline text-headline-md">Detalle de la selección</h2>
+      <div id="kpis"></div>
+      <div class="overflow-auto" style="max-height:420px"><table id="detalle"></table></div>
+      <p id="nota-detalle" class="text-body-sm">Cargue un archivo o conecte su Sheet para ver el detalle.</p>
+    </section>
+    </main>
+    <nav id="barra" aria-label="Generar formatos"><span id="cuenta">Sin datos cargados</span></nav>
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const COLS = ['Item', 'DESC', 'Lote', 'Expira', 'Loc', 'LINEA P.'];
+    const TITULOS = [...COLS, 'TOTAL', 'LOTE', 'EXPIRA'];
+    const ANCHOS = [28, 70, 24, 22, 18, 24, 20, 27, 27];
+    let filas = [], grupos = new Map(), marcados = new Set();
+    const hoy = new Date();
+    $('fecha').value = [hoy.getFullYear(), String(hoy.getMonth() + 1).padStart(2, '0'), String(hoy.getDate()).padStart(2, '0')].join('-');
+    const decir = t => $('estado').textContent = t;
+
+    // Procesa un libro, venga de un archivo o de Google Sheets
+    function procesar(wb) {
+      const m = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false, defval: '' });
+      const norm = v => String(v).trim().toUpperCase();
+      const h = m.findIndex(r => r.map(norm).includes('ITEM') && r.map(norm).includes('LOC'));
+      if (h < 0) throw Error('No encontré la cabecera con las columnas Item y Loc en la primera hoja.');
+      const cab = m[h].map(norm);
+      // indexOf toma la primera coincidencia: Lote/Expira con datos, no las columnas vacías
+      const idx = COLS.map(c => cab.indexOf(c.toUpperCase()));
+      const faltan = COLS.filter((c, i) => idx[i] < 0);
+      if (faltan.length) throw Error('Faltan columnas: ' + faltan.join(', '));
+      filas = m.slice(h + 1).map(r => idx.map(i => { const v = String(r[i] ?? '').trim(); return v === '#N/A' ? '' : v; }))
+        .filter(r => r[0]);
+      $('ayuda-columnas').hidden = true;
+      $('panel').hidden = false; llenarZonas(); agrupar();
+    }
+
+    $('archivo').onchange = async e => {
+      matrizExcel = null;
+      const f = e.target.files[0]; if (!f) return;
+      $('nombre-archivo').textContent = f.name;
+      $('panel').hidden = true; decir('Leyendo archivo…');
+      try {
+        const wb = XLSX.read(await f.arrayBuffer(), { type: 'array' });
+        procesar(wb);
+        matrizExcel = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false, defval: '' });
+      }
+      catch (err) { decir('No se pudo leer: ' + err.message); }
+    };
+
+    // URL y clave quedan solo en este navegador
+    async function api(accion, datos = {}) {
+      const url = $('enlace').value.trim();
+      if (!url.startsWith('https://script.google.com/')) throw Error('Pegue la URL de la aplicación web y conecte.');
+      const res = await fetch(url, { method: 'POST', body: JSON.stringify({ accion, clave: $('clave').value, ...datos }) });
+      const j = await res.json();
+      if (j.error) throw Error(j.error);
+      return j;
+    }
+    let maestra = new Map(), registros = [], matrizExcel = null;
+    const nota = t => $('aviso-sheet').textContent = t;
+    let conectado = false;
+    const ocultarDatos = si => { conectado = si; if (si) $('enlace').parentElement.hidden = true; };
+    async function cargarSheet() {
+      $('panel').hidden = true; nota('Conectando…');
+      try {
+        const j = await api('leer');
+        try { localStorage.setItem('urlApp', $('enlace').value.trim()); localStorage.setItem('claveApp', $('clave').value); } catch (e) {}
+        const cab = j.maestra[0].map(v => v.trim().toUpperCase()), col = n => cab.indexOf(n);
+        maestra = new Map();
+        for (const f of j.maestra.slice(1)) {
+          const d = { codigo: f[col('CODIGO')], desc: f[col('DESCRIPCCION')], ean: f[col('EAN 13')] };
+          for (const k of [f[col('COD')], d.codigo]) if (k) maestra.set(k.toUpperCase(), d);
+        }
+        ocultarDatos(true);
+        $('numero').value = j.ultimo + 1;
+        if (j.data.length > 1) procesar({ SheetNames: ['d'], Sheets: { d: XLSX.utils.aoa_to_sheet(j.data) } });
+        nota(`Conectado: ${j.data.length - 1} filas en DATA. Último número de tarjeta: ${j.ultimo}.`);
+      } catch (err) { ocultarDatos(false); nota('No se pudo conectar: ' + err.message); }
+    }
+    $('cargar-sheet').onclick = cargarSheet;
+    $('olvidar').onclick = () => {
+      try { localStorage.removeItem('urlApp'); localStorage.removeItem('claveApp'); } catch (e) {}
+      $('enlace').value = $('clave').value = ''; ocultarDatos(false); nota('Datos de conexión borrados.');
+    };
+    async function subir(sobrescribir) {
+      if (!matrizExcel) return nota('Primero seleccione el archivo Excel.');
+      if (sobrescribir && !confirm('Se reemplazará todo el contenido de DATA. ¿Continuar?')) return;
+      $('sobrescribir').disabled = $('alimentar').disabled = true; nota('Guardando en Sheets…');
+      try {
+        const j = await api('data', { matriz: matrizExcel, sobrescribir });
+        matrizExcel = null; await cargarSheet(); nota(`Se guardaron ${j.total} filas en DATA.`);
+      } catch (err) { nota('No se confirmó el guardado: ' + err.message + '. Revise DATA antes de repetir.'); }
+      $('sobrescribir').disabled = $('alimentar').disabled = false;
+    }
+    $('sobrescribir').onclick = () => subir(true);
+    $('alimentar').onclick = () => subir(false);
+
+    // Registro de hoja manual
+    function pintarTabla(filas) {
+      registros = filas;
+      $('tabla').replaceChildren(...filas.map(f => {
+        const tr = document.createElement('tr');
+        tr.append(...f.map(v => Object.assign(document.createElement('td'), { textContent: v, className: 'border px-2' })));
+        return tr;
+      }));
+    }
+    async function verRegistros() {
+      try { pintarTabla((await api('manual')).filas); $('aviso-reg').textContent = `${registros.length - 1} registros.`; return true; }
+      catch (err) { $('aviso-reg').textContent = err.message; return false; }
+    }
+    function masLote() {
+      const d = document.createElement('div'); d.className = 'grid grid-cols-2 sm:grid-cols-5 gap-2';
+      const previa = $('lotes').lastElementChild?.querySelectorAll('input')[2].value || '';
+      for (const [ph, t] of [['Lote', 'text'], ['Expira', 'text'], ['Ubicación', 'text'], ['Cantidad', 'number']])
+        d.append(Object.assign(document.createElement('input'), { placeholder: ph, type: t, required: true, min: 0, step: 'any', className: 'min-w-0' }));
+      d.children[2].value = previa;
+      const q = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Quitar' });
+      q.onclick = () => { if ($('lotes').children.length > 1) d.remove(); };
+      d.append(q); $('lotes').append(d);
+    }
+    function limpiarForm() { for (const i of ['codigo', 'ean', 'desc']) $('f-' + i).value = ''; $('lotes').replaceChildren(); masLote(); }
+    $('abrir').onclick = () => { limpiarForm(); $('aviso-form').textContent = maestra.size ? '' : 'Conecte primero para autocompletar.'; $('ventana').showModal(); };
+    $('cerrar').onclick = () => $('ventana').close();
+    $('mas').onclick = masLote;
+    $('f-codigo').oninput = () => {
+      const d = maestra.get($('f-codigo').value.trim().toUpperCase());
+      $('f-desc').value = d ? d.desc : ''; $('f-ean').value = d ? d.ean : '';
+      $('aviso-form').textContent = d ? '' : 'Código no encontrado en MAESTRA; puede escribir los datos.';
+    };
+    $('form').onsubmit = async e => {
+      e.preventDefault();
+      const c = $('f-codigo').value.trim().toUpperCase(), codigo = maestra.get(c)?.codigo || c;
+      const filas = [...$('lotes').children].map(d => {
+        const [lote, expira, ubi, cant] = [...d.querySelectorAll('input')].map(i => i.value.trim());
+        return [$('f-tarjeta').value.trim(), codigo, $('f-ean').value, $('f-desc').value, lote, expira, ubi, cant];
+      });
+      $('guardar').disabled = true; $('aviso-form').textContent = 'Guardando…';
+      try {
+        pintarTabla((await api('guardar', { filas })).filas); limpiarForm(); $('f-codigo').focus();
+        $('aviso-form').textContent = `Guardado: ${filas.length} línea(s).`;
+      } catch (err) { $('aviso-form').textContent = 'No se confirmó: ' + err.message + '. Revise la lista antes de repetir.'; }
+      $('guardar').disabled = false;
+    };
+    $('ver').onclick = verRegistros;
+    $('xls').onclick = async () => {
+      if (!await verRegistros()) return;
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(registros), 'HOJA MANUAL');
+      XLSX.writeFile(wb, 'hoja_manual.xls', { bookType: 'biff8' });
+    };
+
+    // Anaquel (letra + números): la letra. Solo números: 2 primeros dígitos. El resto: OTRAS
+    function zonaDe(loc) {
+      const u = loc.toUpperCase();
+      if (/^[A-Z]\d+[A-Z]?$/.test(u)) return u[0];
+      if (/^\d{2,}$/.test(u)) return u.slice(0, 2);
+      return 'OTRAS';
+    }
+    function llenarZonas() {
+      const n = new Map();
+      for (const r of filas) { const z = zonaDe(r[4]); n.set(z, (n.get(z) || 0) + 1); }
+      const zs = [...n.keys()].sort((a, b) => (a === 'OTRAS') - (b === 'OTRAS') || a.localeCompare(b));
+      $('zona').replaceChildren(new Option('Todas las zonas', ''), ...zs.map(z => new Option(`Zona ${z} (${n.get(z)} filas)`, z)));
+    }
+    function agrupar() {
+      const k = COLS.indexOf($('campo').value);
+      grupos = new Map();
+      const z = $('zona').value;
+      for (const r of filas.filter(r => !z || zonaDe(r[4]) === z)) {
+        const g = r[k] || 'SIN DATO';
+        if (!grupos.has(g)) grupos.set(g, []);
+        grupos.get(g).push(r);
+      }
+      grupos = new Map([...grupos].sort((a, b) => a[0].localeCompare(b[0], 'es', { numeric: true })));
+      marcados = new Set(grupos.keys()); $('buscar').value = ''; pintar();
+    }
+    function visibles() {
+      const q = $('buscar').value.trim().toUpperCase();
+      return [...grupos.keys()].filter(g => g.toUpperCase().includes(q));
+    }
+    function pintar() {
+      $('lista').replaceChildren(...visibles().map(g => {
+        const l = document.createElement('label');
+        l.className = 'flex items-center gap-2 px-2.5 py-1.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm tabular-nums text-light-on-surface cursor-pointer hover:border-light-primary transition-colors duration-state-change ease-state-change';
+        const c = document.createElement('input');
+        c.type = 'checkbox';
+        c.checked = marcados.has(g);
+        c.className = 'rounded-sm border-light-outline text-light-primary focus:ring-light-primary';
+        c.onchange = () => { c.checked ? marcados.add(g) : marcados.delete(g); resumen(); };
+        const span = document.createElement('span');
+        span.className = 'truncate';
+        span.textContent = `${g} (${grupos.get(g).length})`;
+        l.append(c, span);
+        return l;
+      }));
+      resumen();
+    }
+    function detalle() {
+      const sel = visibles().filter(g => marcados.has(g)), rows = sel.flatMap(g => grupos.get(g));
+      const unicos = i => new Set(rows.map(f => f[i])).size;
+      $('kpis').replaceChildren(...[['Filas', rows.length], ['Hojas / grupos', sel.length], ['Ubicaciones', unicos(4)], ['Ítems', unicos(0)]].map(([t, n]) => {
+        const d = document.createElement('div');
+        d.append(Object.assign(document.createElement('b'), { textContent: n.toLocaleString('es-PE') }), t);
+        return d;
+      }));
+      const fila = (v, tag) => { const tr = document.createElement('tr'); tr.append(...v.map(x => Object.assign(document.createElement(tag), { textContent: x }))); return tr; };
+      $('detalle').replaceChildren(fila(COLS, 'th'), ...rows.slice(0, 300).map(f => fila(f, 'td')));
+      $('nota-detalle').textContent = rows.length > 300 ? `Se muestran las primeras 300 de ${rows.length} filas. Los PDF incluyen todas.` : '';
+      $('cuenta').textContent = `${sel.length} grupos · ${rows.length} filas`;
+    }
+    function resumen() {
+      detalle();
+      decir(`Se generarán ${visibles().filter(g => marcados.has(g)).length} grupos (los marcados que se ven en la lista).`);
+    }
+    $('campo').onchange = $('zona').onchange = agrupar;
+    $('buscar').oninput = pintar;
+    $('todos').onclick = () => { visibles().forEach(g => marcados.add(g)); pintar(); };
+    $('ninguno').onclick = () => { visibles().forEach(g => marcados.delete(g)); pintar(); };
+
+    const nuevoPDF = () => new jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'letter' });
+    function dibujar(doc, g) {
+      const fecha = $('fecha').value.split('-').reverse().join('/');
+      const x = 9.7;
+      const encabezado = () => {
+        doc.setFont('helvetica', 'bold').setFontSize(9).setTextColor(0).setDrawColor(0).setLineWidth(.6);
+        doc.text('RESPONSABLE :', 130, 16, { align: 'right' }); doc.rect(133, 12, 75, 6);
+        doc.text('DIGITADO POR :', 130, 24, { align: 'right' }); doc.rect(133, 20, 75, 6);
+        doc.text('FECHA :', x + 6, 24); doc.text(fecha, x + 45, 24);
+      };
+      const estilos = {}; ANCHOS.forEach((w, i) => estilos[i] = { cellWidth: w });
+      doc.autoTable({
+        head: [TITULOS],
+        body: [...grupos.get(g)].sort((a, b) => a[4].localeCompare(b[4]) || a[0].localeCompare(b[0]) || a[3].localeCompare(b[3])).map(r => [...r, '', '', '']),
+        startY: 28, margin: { top: 28, left: x, right: x }, theme: 'grid',
+        styles: { font: 'helvetica', fontSize: 9, cellPadding: 1.2, textColor: 0, lineColor: 0, lineWidth: .2, minCellHeight: 6, valign: 'middle' },
+        headStyles: { fillColor: [180, 198, 231], textColor: 0, halign: 'center', fontStyle: 'bold' },
+        columnStyles: estilos, didDrawPage: encabezado, rowPageBreak: 'avoid'
+      });
+    }
+    function bajar(blob, nombre) {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nombre; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    }
+    const limpio = s => s.replace(/[^\w.-]+/g, '_');
+    async function generar(separados) {
+      const sel = visibles().filter(g => marcados.has(g));
+      if (!sel.length) return decir('Marque al menos un grupo.');
+      $('unico').disabled = $('zip').disabled = true;
+      try {
+        const zip = separados ? new JSZip() : null;
+        let doc = nuevoPDF();
+        for (let i = 0; i < sel.length; i++) {
+          if (separados) doc = nuevoPDF(); else if (i) doc.addPage();
+          dibujar(doc, sel[i]);
+          if (separados) zip.file(`${String(i + 1).padStart(4, '0')}_${limpio(sel[i])}.pdf`, doc.output('arraybuffer'));
+          if (i % 20 === 0) { decir(`Generando ${i + 1} de ${sel.length}…`); await new Promise(r => setTimeout(r)); }
+        }
+        if (separados) bajar(await zip.generateAsync({ type: 'blob' }), `conteo_zona_${$('zona').value || 'todas'}.zip`);
+        else bajar(doc.output('blob'), `conteo_zona_${$('zona').value || 'todas'}.pdf`);
+        decir(`Listo: ${sel.length} grupos generados.`);
+      } catch (err) { decir('No se pudo generar: ' + err.message + '. Pruebe con menos grupos.'); }
+      $('unico').disabled = $('zip').disabled = false;
+    }
+    $('unico').onclick = () => generar(false);
+    $('zip').onclick = () => generar(true);
+
+    const avisar = t => $('aviso').textContent = t;
+    $('manual').onclick = async () => {
+      const desde = Number($('numero').value), n = Number($('cantidad').value), lineas = Number($('lineas').value);
+      if (![desde, n, lineas].every(Number.isInteger) || desde < 1 || n < 1 || n > 500 || lineas < 1 || lineas > 20)
+        return avisar('Revise los valores: hasta 500 tarjetas y de 1 a 20 filas.');
+      let ini;
+      $('manual').disabled = true; avisar('Reservando números…');
+      try { ini = (await api('reservar', { n, desde })).ini; }
+      catch (err) { $('manual').disabled = false; return avisar('No se generó: ' + err.message); }
+      $('manual').disabled = false;
+      try {
+        const doc = nuevoPDF(), x = 9.7, anchos = [28, 32, 60, 22, 20, 20, 20, 28, 28], estilos = {};
+        anchos.forEach((w, i) => estilos[i] = { cellWidth: w });
+        for (let i = 0; i < n; i++) {
+          if (i) doc.addPage();
+          doc.setFont('helvetica', 'bold').setTextColor(0).setDrawColor(0).setLineWidth(.6);
+          doc.setFontSize(12).text(`TARJETA MANUAL N° ${String(ini + i).padStart(6, '0')}`, x, 14);
+          doc.setFontSize(9);
+          doc.text('RESPONSABLE :', 130, 16, { align: 'right' }); doc.rect(133, 12, 75, 6);
+          doc.text('DIGITADO POR :', 130, 24, { align: 'right' }); doc.rect(133, 20, 75, 6);
+          doc.text('FECHA :', x + 6, 24); doc.text($('fecha').value.split('-').reverse().join('/'), x + 30, 24);
+          doc.autoTable({
+            head: [['Item', 'EAN 13', 'DESC', 'Lote', 'Expira', 'Loc', 'TOTAL', 'LOTE', 'EXPIRA']],
+            body: Array.from({ length: lineas }, () => Array(9).fill('')),
+            startY: 28, margin: { top: 28, bottom: 8, left: x, right: x }, theme: 'grid',
+            styles: { fontSize: 9, cellPadding: 1.2, lineColor: 0, lineWidth: .2, minCellHeight: 8 },
+            headStyles: { fillColor: [180, 198, 231], textColor: 0, halign: 'center' },
+            columnStyles: estilos
+          });
+        }
+        bajar(doc.output('blob'), `tarjetas_manuales_${ini}_al_${ini + n - 1}.pdf`);
+        $('numero').value = ini + n;
+        avisar(`Generadas de la ${ini} a la ${ini + n - 1}. La siguiente será la ${ini + n}.`);
+      } catch (err) { avisar('No se pudo generar: ' + err.message); }
+    };
+
+    // Pestañas: hojas de conteo / hoja manual
+    const principal = document.querySelector('main');
+    const secciones = [...principal.children].filter(x => x.tagName !== 'DIALOG');
+    const pestanas = Object.assign(document.createElement('div'), { id: 'pestanas', className: 'lg:col-span-12' });
+    pestanas.setAttribute('role', 'tablist');
+    // La conexión con Sheets queda arriba porque la usan las dos pestañas
+    const conexion = document.createElement('div');
+    conexion.className = 'lg:col-span-12 flex flex-col gap-2';
+    conexion.append($('enlace').parentElement, $('aviso-sheet'));
+    function mostrar(manual) {
+      for (const x of secciones) x.hidden = Boolean(x.querySelector('#numero, #tabla')) !== manual;
+      [...pestanas.children].forEach((b, i) => b.setAttribute('aria-selected', Boolean(i) === manual));
+      $('unico').hidden = $('zip').hidden = $('cuenta').hidden = manual;
+      $('abrir').hidden = !manual;
+      $('barra').hidden = false;
+    }
+    ['Hojas de conteo', 'Hoja manual'].forEach((t, i) => {
+      const b = Object.assign(document.createElement('button'), { type: 'button', textContent: t });
+      b.setAttribute('role', 'tab');
+      b.onclick = () => mostrar(Boolean(i));
+      pestanas.append(b);
+    });
+    for (const x of secciones) { x.classList.remove('lg:col-span-4', 'lg:col-span-8'); x.classList.add('lg:col-span-12'); }
+    principal.prepend(pestanas, conexion);
+
+    // Botones de generación siempre a la vista
+    $('barra').append($('unico'), $('zip'), $('abrir'));
+    const estadoBotones = () => {
+      const sin = $('panel').hidden;
+      $('unico').disabled = $('zip').disabled = sin;
+      if (sin) { $('cuenta').textContent = 'Sin datos cargados'; $('kpis').replaceChildren(); $('detalle').replaceChildren(); }
+    };
+    new MutationObserver(estadoBotones).observe($('panel'), { attributes: true, attributeFilter: ['hidden'] });
+    estadoBotones();
+    mostrar(false);
+    try { $('enlace').value = localStorage.getItem('urlApp') || ''; $('clave').value = localStorage.getItem('claveApp') || ''; } catch (e) {}
+    // Solo se ve la notificación; los campos aparecen al tocarla si aún no hay conexión
+    const fila = $('enlace').parentElement, aviso = $('aviso-sheet');
+    fila.hidden = true;
+    aviso.tabIndex = 0;
+    aviso.onclick = e => { if (conectado && !e.shiftKey) cargarSheet(); else fila.hidden = !fila.hidden; };
+    aviso.onkeydown = e => { if (e.key === 'Enter') aviso.click(); };
+    if ($('enlace').value && $('clave').value) cargarSheet();
+    else nota('Sin conexión. Toque aquí para configurar.');
+  </script>
+
+
+</body></html>
