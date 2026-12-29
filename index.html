@@ -161,7 +161,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     dialog::backdrop { background: #0008; }
       body { padding-bottom:100px; }
     button:disabled { opacity:.45; cursor:not-allowed; }
-    main article > header { display:none; }
+    main article > header { display:none !important; }
+    main { align-content:start; }
     #pestanas { display:flex; gap:4px; border-bottom:2px solid #C4C6CF; }
     #pestanas button { padding:10px 22px; font-weight:600; border-bottom:4px solid transparent; margin-bottom:-2px; }
     #pestanas button[aria-selected="true"] { border-color:#022448; color:#022448; }
@@ -736,6 +737,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     aviso.tabIndex = 0;
     aviso.onclick = e => { if (conectado && !e.shiftKey) cargarSheet(); else fila.hidden = !fila.hidden; };
     aviso.onkeydown = e => { if (e.key === 'Enter') aviso.click(); };
+    // Conexión automática
+    $('enlace').value ||= 'https://script.google.com/macros/s/AKfycbxlJiXyFZrl2dv3360O49HaElm7Z-kNW9c-XcRyrPo44-32hQHnuoSP2BmGwycy6keMPw/exec';
+    $('clave').value ||= '2026';
     if ($('enlace').value && $('clave').value) cargarSheet();
     else nota('Sin conexión. Toque aquí para configurar.');
   </script>
